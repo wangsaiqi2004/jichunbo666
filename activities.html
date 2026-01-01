@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>社会活动 - 古籍经典</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 社会活动页面特定样式 */
+        .activities-section {
+            padding: 40px 0;
+        }
+        
+        .activities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .activity-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .activity-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .activity-image {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .activity-content {
+            padding: 25px;
+        }
+        
+        .activity-title {
+            color: #8B4513;
+            margin-bottom: 15px;
+            font-size: 1.4rem;
+        }
+        
+        .activity-meta {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .activity-meta i {
+            color: #333;
+            margin-right: 5px;
+        }
+        
+        .activity-description {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.6;
+        }
+        
+        .activity-category {
+            display: inline-block;
+            background-color: rgba(51, 51, 51, 0.9);
+            color: white;
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+        }
+        
+        .activity-button {
+            display: inline-block;
+            background-color: rgba(51, 51, 51, 0.9);
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .activity-button:hover {
+            background-color: #555;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(51, 51, 51, 0.3);
+        }
+        
+        /* 活动分类标签 */
+        .activity-filters {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .filter-btn {
+            background-color: #f0f0f0;
+            color: #333;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        
+        .filter-btn:hover,
+        .filter-btn.active {
+            background-color: rgba(51, 51, 51, 0.9);
+            color: white;
+        }
+        
+        /* 活动详情页样式 */
+        .activity-detail {
+            background-color: white;
+            border-radius: 10px;
+            padding: 40px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .activity-detail h1 {
+            color: #8B4513;
+            margin-bottom: 20px;
+        }
+        
+        .detail-image {
+            width: 100%;
+            max-height: 500px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 30px;
+        }
+        
+        .detail-meta {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            color: #666;
+        }
+        
+        .detail-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .detail-content {
+            margin: 30px 0;
+            line-height: 1.8;
+            color: #555;
+        }
+        
+        .detail-content h3 {
+            color: #333;
+            margin: 25px 0 15px;
+            font-size: 1.4rem;
+        }
+        
+        .register-section {
+            background-color: #f9f9f9;
+            padding: 30px;
+            border-radius: 10px;
+            margin-top: 40px;
+        }
+        
+        .register-form {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .activities-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .activity-detail {
+                padding: 20px;
+            }
+            
+            .detail-meta {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">古籍经典</h1>
+            <p class="slogan">传承中华文化，品味经典之美</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="index.html" class="nav-link">首页</a></li>
+                <li class="nav-item"><a href="classics.html" class="nav-link">古籍书目</a></li>
+                <li class="nav-item"><a href="introduction.html" class="nav-link">古籍介绍</a></li>
+                <li class="nav-item"><a href="media.html" class="nav-link">影音资料</a></li>
+                <li class="nav-item"><a href="influence.html" class="nav-link">文化影响</a></li>
+                <li class="nav-item"><a href="authors.html" class="nav-link">作者简介</a></li>
+                <li class="nav-item"><a href="activities.html" class="nav-link active">社会活动</a></li>
+                <li class="nav-item"><a href="register.html" class="nav-link">会员注册</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+        <section class="activities-section">
+            <div class="container">
+                <h2 class="section-title">社会活动</h2>
+                <p class="section-subtitle">参与古籍经典相关的文化活动，感受传统文化的魅力</p>
+                
+                <!-- 活动分类筛选 -->
+                <div class="activity-filters">
+                    <button class="filter-btn active" data-filter="all">全部活动</button>
+                    <button class="filter-btn" data-filter="lecture">学术讲座</button>
+                    <button class="filter-btn" data-filter="exhibition">文化展览</button>
+                    <button class="filter-btn" data-filter="festival">文化节</button>
+                    <button class="filter-btn" data-filter="reading">阅读活动</button>
+                    <button class="filter-btn" data-filter="workshop">工作坊</button>
+                </div>
+                
+                <!-- 活动列表 -->
+                <div class="activities-grid">
+                    <!-- 活动1：学术讲座 -->
+                    <article class="activity-item" data-category="lecture">
+                        <img src="images/lecture-activity.jpg" alt="《论语》与现代社会" class="activity-image">
+                        <div class="activity-content">
+                            <span class="activity-category">学术讲座</span>
+                            <h3 class="activity-title">《论语》与现代社会</h3>
+                            <div class="activity-meta">
+                                <span><i class="fas fa-calendar"></i> 2026-01-15</span>
+                                <span><i class="fas fa-clock"></i> 14:00-16:00</span>
+                                <span><i class="fas fa-map-marker-alt"></i> 国家图书馆</span>
+                            </div>
+                            <p class="activity-description">著名学者李教授将深入解读《论语》的核心思想，探讨其在现代社会中的应用价值，帮助听众理解儒家文化的当代意义。</p>
+                            <a href="#" class="activity-button">查看详情</a>
+                        </div>
+                    </article>
+                    
+                    <!-- 活动2：文化展览 -->
+                    <article class="activity-item" data-category="exhibition">
+                        <img src="images/exhibition-activity.jpg" alt="古籍善本特展" class="activity-image">
+                        <div class="activity-content">
+                            <span class="activity-category">文化展览</span>
+                            <h3 class="activity-title">古籍善本特展</h3>
+                            <div class="activity-meta">
+                                <span><i class="fas fa-calendar"></i> 2026-01-20至2026-02-20</span>
+                                <span><i class="fas fa-clock"></i> 09:00-17:00</span>
+                                <span><i class="fas fa-map-marker-alt"></i> 故宫博物院</span>
+                            </div>
+                            <p class="activity-description">本次展览将展出国家图书馆珍藏的宋元明清时期的古籍善本，包括宋版《论语》、元刻《道德经》等珍贵版本，让观众近距离感受古籍的魅力。</p>
+                            <a href="#" class="activity-button">查看详情</a>
+                        </div>
+                    </article>
+                    
+                    <!-- 活动3：文化节 -->
+                    <article class="activity-item" data-category="festival">
+                        <img src="images/festival-activity.jpg" alt="2026古籍文化节" class="activity-image">
+                        <div class="activity-content">
+                            <span class="activity-category">文化节</span>
+                            <h3 class="activity-title">2026古籍文化节</h3>
+                            <div class="activity-meta">
+                                <span><i class="fas fa-calendar"></i> 2026-02-01至2026-02-07</span>
+                                <span><i class="fas fa-clock"></i> 10:00-20:00</span>
+                                <span><i class="fas fa-map-marker-alt"></i> 北京文化广场</span>
+                            </div>
+                            <p class="activity-description">为期一周的古籍文化节，将举办古籍展览、专家讲座、传统文化体验、古典诗词朗诵会等活动，让市民全方位感受古籍的魅力。</p>
+                            <a href="#" class="activity-button">查看详情</a>
+                        </div>
+                    </article>
+                    
+                    <!-- 活动4：阅读活动 -->
+                    <article class="activity-item" data-category="reading">
+                        <img src="images/reading-activity.jpg" alt="古籍经典读书会" class="activity-image">
+                        <div class="activity-content">
+                            <span class="activity-category">阅读活动</span>
+                            <h3 class="activity-title">古籍经典读书会</h3>
+                            <div class="activity-meta">
+                                <span><i class="fas fa-calendar"></i> 每周六 14:00-16:00</span>
+                                <span><i class="fas fa-clock"></i> 14:00-16:00</span>
+                                <span><i class="fas fa-map-marker-alt"></i> 市图书馆</span>
+                            </div>
+                            <p class="activity-description">每周六下午，邀请读者一起研读《论语》、《孟子》等古籍经典，分享阅读心得，交流学习体会，共同感受传统文化的魅力。</p>
+                            <a href="#" class="activity-button">查看详情</a>
+                        </div>
+                    </article>
+                    
+                    <!-- 活动5：工作坊 -->
+                    <article class="activity-item" data-category="workshop">
+                        <img src="images/workshop-activity.jpg" alt="古籍修复体验工作坊" class="activity-image">
+                        <div class="activity-content">
+                            <span class="activity-category">工作坊</span>
+                            <h3 class="activity-title">古籍修复体验工作坊</h3>
+                            <div class="activity-meta">
+                                <span><i class="fas fa-calendar"></i> 2026-01-25</span>
+                                <span><i class="fas fa-clock"></i> 09:30-16:30</span>
+                                <span><i class="fas fa-map-marker-alt"></i> 古籍修复中心</span>
+                            </div>
+                            <p class="activity-description">邀请专业古籍修复师，教授基本的古籍修复技艺，让参与者亲身体验古籍修复的过程，了解古籍保护的重要性。</p>
+                            <a href="#" class="activity-button">查看详情</a>
+                        </div>
+                    </article>
+                    
+                    <!-- 活动6：学术讲座 -->
+                    <article class="activity-item" data-category="lecture">
+                        <img src="images/lecture-activity2.jpg" alt="《山海经》中的神话世界" class="activity-image">
+                        <div class="activity-content">
+                            <span class="activity-category">学术讲座</span>
+                            <h3 class="activity-title">《山海经》中的神话世界</h3>
+                            <div class="activity-meta">
+                                <span><i class="fas fa-calendar"></i> 2026-02-03</span>
+                                <span><i class="fas fa-clock"></i> 15:00-17:00</span>
+                                <span><i class="fas fa-map-marker-alt"></i> 北京大学图书馆</span>
+                            </div>
+                            <p class="activity-description">王教授将带领大家探索《山海经》中光怪陆离的神话世界，解析其中的神兽、神话人物和地理记载，感受古人丰富的想象力。</p>
+                            <a href="#" class="activity-button">查看详情</a>
+                        </div>
+                    </article>
+                    
+                    <!-- 活动7：文化展览 -->
+                    <article class="activity-item" data-category="exhibition">
+                        <img src="images/exhibition-activity2.jpg" alt="古代书法艺术展" class="activity-image">
+                        <div class="activity-content">
+                            <span class="activity-category">文化展览</span>
+                            <h3 class="activity-title">古代书法艺术展</h3>
+                            <div class="activity-meta">
+                                <span><i class="fas fa-calendar"></i> 2026-02-10至2026-03-10</span>
+                                <span><i class="fas fa-clock"></i> 09:00-17:00</span>
+                                <span><i class="fas fa-map-marker-alt"></i> 国家博物馆</span>
+                            </div>
+                            <p class="activity-description">展出中国古代著名书法家的作品，包括王羲之、颜真卿、柳公权等大家的墨宝，欣赏中国书法艺术的巅峰之作。</p>
+                            <a href="#" class="activity-button">查看详情</a>
+                        </div>
+                    </article>
+                    
+                    <!-- 活动8：阅读活动 -->
+                    <article class="activity-item" data-category="reading">
+                        <img src="images/reading-activity2.jpg" alt="青少年古籍诵读大赛" class="activity-image">
+                        <div class="activity-content">
+                            <span class="activity-category">阅读活动</span>
+                            <h3 class="activity-title">青少年古籍诵读大赛</h3>
+                            <div class="activity-meta">
+                                <span><i class="fas fa-calendar"></i> 2026-03-01至2026-04-01</span>
+                                <span><i class="fas fa-clock"></i> 详见赛事章程</span>
+                                <span><i class="fas fa-map-marker-alt"></i> 线上+线下</span>
+                            </div>
+                            <p class="activity-description">为弘扬传统文化，培养青少年对古籍的兴趣，举办全国青少年古籍诵读大赛，鼓励青少年阅读和背诵经典古籍。</p>
+                            <a href="#" class="activity-button">查看详情</a>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚区域 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>古籍经典</h3>
+                    <p>传承中华文化，品味经典之美</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="classics.html">古籍书目</a></li>
+                        <li><a href="login.html">登录</a></li>
+                        <li><a href="register.html">注册</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系方式</h4>
+                    <p>地址：青岛市黄岛区青岛黄海学院</p>
+                    <p>电话：15762262009</p>
+                    <p>邮箱：2274748376@qq.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 古籍经典. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 外部脚本引入 -->
+    <script src="js/main.js"></script>
+    <script>
+        // 活动筛选功能
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const activityItems = document.querySelectorAll('.activity-item');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // 移除所有按钮的active类
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // 添加当前按钮的active类
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // 过滤活动
+                    activityItems.forEach(item => {
+                        const category = item.getAttribute('data-category');
+                        if (filter === 'all' || category === filter) {
+                            item.style.display = 'block';
+                        } else {
+                            item.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>注册 - 古籍经典</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">古籍经典</h1>
+            <p class="slogan">传承中华文化，品味经典之美</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="index.html" class="nav-link">首页</a></li>
+                <li class="nav-item"><a href="classics.html" class="nav-link">古籍书目</a></li>
+                <li class="nav-item"><a href="introduction.html" class="nav-link">古籍介绍</a></li>
+                <li class="nav-item"><a href="media.html" class="nav-link">影音资料</a></li>
+                <li class="nav-item"><a href="influence.html" class="nav-link">文化影响</a></li>
+                <li class="nav-item"><a href="authors.html" class="nav-link">作者简介</a></li>
+                <li class="nav-item"><a href="activities.html" class="nav-link">社会活动</a></li>
+                <li class="nav-item"><a href="register.html" class="nav-link">会员注册</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+        <section class="register-section">
+            <div class="container">
+                <div class="auth-container">
+                    <h2>用户注册</h2>
+                    <form id="register-form" action="#" method="post">
+                        <!-- 用户名输入 -->
+                        <div class="form-group">
+                            <label for="username" class="form-label">用户名</label>
+                            <input type="text" id="username" name="username" class="form-input" placeholder="请输入用户名（3-20个字符）" required>
+                        </div>
+
+                        <!-- 邮箱输入 -->
+                        <div class="form-group">
+                            <label for="email" class="form-label">邮箱</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="请输入邮箱地址" required>
+                        </div>
+
+                        <!-- 密码输入 -->
+                        <div class="form-group">
+                            <label for="password" class="form-label">密码</label>
+                            <input type="password" id="password" name="password" class="form-input" placeholder="请输入密码（至少6个字符）" required>
+                        </div>
+
+                        <!-- 确认密码输入 -->
+                        <div class="form-group">
+                            <label for="confirmPassword" class="form-label">确认密码</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" class="form-input" placeholder="请再次输入密码" required>
+                        </div>
+
+                        <!-- 手机号码输入 -->
+                        <div class="form-group">
+                            <label for="phone" class="form-label">手机号码</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="请输入手机号码">
+                        </div>
+
+                        <!-- 性别选择（单选按钮） -->
+                        <div class="form-group">
+                            <label class="form-label">性别</label>
+                            <div class="form-radio-group">
+                                <div class="form-radio-item">
+                                    <input type="radio" id="gender-male" name="gender" value="male" class="form-radio" checked>
+                                    <label for="gender-male">男</label>
+                                </div>
+                                <div class="form-radio-item">
+                                    <input type="radio" id="gender-female" name="gender" value="female" class="form-radio">
+                                    <label for="gender-female">女</label>
+                                </div>
+                                <div class="form-radio-item">
+                                    <input type="radio" id="gender-other" name="gender" value="other" class="form-radio">
+                                    <label for="gender-other">其他</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 兴趣爱好（复选框） -->
+                        <div class="form-group">
+                            <label class="form-label">兴趣爱好</label>
+                            <div class="form-checkbox-group">
+                                <div class="form-checkbox-item">
+                                    <input type="checkbox" id="hobby-reading" name="hobby" value="reading" class="form-checkbox">
+                                    <label for="hobby-reading">阅读古籍</label>
+                                </div>
+                                <div class="form-checkbox-item">
+                                    <input type="checkbox" id="hobby-writing" name="hobby" value="writing" class="form-checkbox">
+                                    <label for="hobby-writing">写作</label>
+                                </div>
+                                <div class="form-checkbox-item">
+                                    <input type="checkbox" id="hobby-calligraphy" name="hobby" value="calligraphy" class="form-checkbox">
+                                    <label for="hobby-calligraphy">书法</label>
+                                </div>
+                                <div class="form-checkbox-item">
+                                    <input type="checkbox" id="hobby-painting" name="hobby" value="painting" class="form-checkbox">
+                                    <label for="hobby-painting">绘画</label>
+                                </div>
+                                <div class="form-checkbox-item">
+                                    <input type="checkbox" id="hobby-history" name="hobby" value="history" class="form-checkbox">
+                                    <label for="hobby-history">历史研究</label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 喜欢的古籍类型（选择框） -->
+                        <div class="form-group">
+                            <label for="classic-type" class="form-label">喜欢的古籍类型</label>
+                            <select id="classic-type" name="classic-type" class="form-select">
+                                <option value="">请选择</option>
+                                <option value="confucian">儒家经典</option>
+                                <option value="daoist">道家经典</option>
+                                <option value="buddhist">佛教经典</option>
+                                <option value="history">历史著作</option>
+                                <option value="literature">文学作品</option>
+                                <option value="poetry">诗词歌赋</option>
+                                <option value="other">其他</option>
+                            </select>
+                        </div>
+
+                        <!-- 个人简介（文本域） -->
+                        <div class="form-group">
+                            <label for="bio" class="form-label">个人简介</label>
+                            <textarea id="bio" name="bio" class="form-textarea" placeholder="请简要介绍自己（可选）"></textarea>
+                        </div>
+
+                        <!-- 用户协议（复选框） -->
+                        <div class="form-group">
+                            <div class="form-checkbox-group">
+                                <div class="form-checkbox-item">
+                                    <input type="checkbox" id="agreement" name="agreement" class="form-checkbox" required>
+                                    <label for="agreement">我已阅读并同意<a href="#" style="color: #8B4513;">《用户协议》</a>和<a href="#" style="color: #8B4513;">《隐私政策》</a></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- 提交按钮 -->
+                        <div class="form-group">
+                            <button type="submit" class="form-submit">注册</button>
+                        </div>
+
+                        <!-- 其他链接 -->
+                        <div class="form-links">
+                            <a href="login.html" class="form-link" style="display: block; text-align: center;">已有账号？立即登录</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚区域 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>古籍经典</h3>
+                    <p>传承中华文化，品味经典之美</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="classics.html">古籍书目</a></li>
+                        <li><a href="login.html">登录</a></li>
+                        <li><a href="register.html">注册</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系方式</h4>
+                    <p>地址：青岛市黄岛区青岛黄海学院</p>
+                    <p>电话：15762262009</p>
+                    <p>邮箱：2274748376@qq.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 古籍经典. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 外部脚本引入 -->
+    <script src="js/main.js"></script>
+    <script>
+        // 注册表单提交处理
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // 模拟注册成功
+            alert('注册成功！请登录。');
+            window.location.href = 'login.html';
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>影音资料 - 古籍经典</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* 多媒体页面特定样式 */
+        .media-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .media-item {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .media-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+        }
+        
+        .media-thumbnail {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+        }
+        
+        .media-content {
+            padding: 20px;
+        }
+        
+        .media-title {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .media-description {
+            color: #666;
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+        
+        .media-meta {
+            color: #999;
+            font-size: 0.85rem;
+            margin-bottom: 15px;
+        }
+        
+        /* 视频和音频播放器样式 */
+        .video-player,
+        .audio-player {
+            width: 100%;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            overflow: hidden;
+        }
+        
+        /* 图片集样式 */
+        .image-gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+            gap: 5px;
+            margin-top: 15px;
+        }
+        
+        .gallery-image {
+            width: 100%;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-image:hover {
+            transform: scale(1.1);
+            z-index: 10;
+        }
+        
+        /* 媒体分类标题 */
+        .media-category {
+            margin: 40px 0 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #8B4513;
+            color: #8B4513;
+            font-size: 1.5rem;
+        }
+    </style>
+</head>
+<body>
+    <!-- 头部区域 -->
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">古籍经典</h1>
+            <p class="slogan">传承中华文化，品味经典之美</p>
+        </div>
+    </header>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="container">
+            <ul class="nav-list">
+                <li class="nav-item"><a href="index.html" class="nav-link">首页</a></li>
+                <li class="nav-item"><a href="classics.html" class="nav-link">古籍书目</a></li>
+                <li class="nav-item"><a href="introduction.html" class="nav-link">古籍介绍</a></li>
+                <li class="nav-item"><a href="media.html" class="nav-link active">影音资料</a></li>
+                <li class="nav-item"><a href="influence.html" class="nav-link">文化影响</a></li>
+                <li class="nav-item"><a href="authors.html" class="nav-link">作者简介</a></li>
+                <li class="nav-item"><a href="activities.html" class="nav-link">社会活动</a></li>
+                <li class="nav-item"><a href="register.html" class="nav-link">会员注册</a></li>
+                <li class="nav-item"><a href="contact.html" class="nav-link">联系我们</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- 主要内容区域 -->
+    <main class="main">
+        <section class="media-section">
+            <div class="container">
+                <h2 class="section-title">影音资料</h2>
+                <p class="section-subtitle">通过多媒体形式感受古籍经典的魅力</p>
+                
+                <!-- 视频资源 -->
+                <h3 class="media-category">视频资源</h3>
+                <div class="media-grid">
+                    <article class="media-item">
+                        <img src="images/lunyu.jpg" alt="复旦大学：《论语》导读" class="media-thumbnail">
+                        <div class="media-content">
+                            <h4 class="media-title">【公开课】复旦大学：《论语》导读（全27讲）</h4>
+                            <p class="media-meta">时长：约27小时 | 主讲人：复旦大学 | 分类：学术讲座</p>
+                            <a href="https://www.bilibili.com/video/BV1pv411P7kw/?spm_id_from=333.337.search-card.all.click" class="btn" target="_blank">观看视频</a>
+                            <p class="media-description">《论语》是中华经典的代表，在相当程度上影响了伟大的中华文明。要知道什么是中国，要知道我们从哪里来，将走向何处去，就应该读《论语》。本课程由复旦大学开设，共27讲，详细解读《论语》的核心思想。</p>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <img src="images/shanhaijingshipin.jpg" alt="【山海洛荒】合集：山海经揭秘9000年上古史" class="media-thumbnail">
+                        <div class="media-content">
+                            <h4 class="media-title">【山海洛荒】合集：山海经揭秘9000年上古史</h4>
+                            <p class="media-meta">时长：合集共16集 | 分类：文化探索</p>
+                            <a href="https://www.bilibili.com/video/BV1aE411575x/?spm_id_from=333.337.search-card.all.click" class="btn" target="_blank">观看视频</a>
+                            <p class="media-description">本合集深度解析《山海经》，包括其基本结构、夏朝存在的证据、9000年前的星象、农历起源、山海经地图破解、姓氏寻宗等内容，揭秘上古历史的真相。</p>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <img src="images/langsonghui.jpg" alt="【但愿人长久】中国唐宋名篇音乐朗诵会（完整版）" class="media-thumbnail">
+                        <div class="media-content">
+                            <h4 class="media-title">【但愿人长久】中国唐宋名篇音乐朗诵会（完整版）</h4>
+                            <p class="media-meta">分类：文艺演出 | 清晰度：1080P高清修复</p>
+                            <a href="https://www.bilibili.com/video/BV1XC4y1W7b6/?spm_id_from=333.337.search-card.all.click" class="btn" target="_blank">观看视频</a>
+                            <p class="media-description">高清，绝佳百集诗词纪录片，中华古诗词，1080P高清修复，大人和小孩都适合观看，更新完毕。一场精彩的中国唐宋名篇音乐朗诵会，包含唐诗、宋词等经典作品。</p>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <img src="images/xiufu.jpg" alt="一个让人大开眼界的手艺，残破的古籍被焕然一新，耐心和技艺并存" class="media-thumbnail">
+                        <div class="media-content">
+                            <h4 class="media-title">一个让人大开眼界的手艺，残破的古籍被焕然一新，耐心和技艺并存</h4>
+                            <p class="media-meta">分类：非遗传承 | UP主：优质纪录片创作者 | 标签：轻科普，重文化，励志人物，正能量纪录片</p>
+                            <a href="https://www.bilibili.com/video/BV1Aw411Y79m/?spm_id_from=333.337.search-card.all.click" class="btn" target="_blank">观看视频</a>
+                            <p class="media-description">一个让人大开眼界的手艺，残破的古籍被焕然一新，耐心和技艺并存。展示传统古籍修复技艺，见证古籍修复师如何将残破的古籍修复一新。</p>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <img src="images/shijishipin.jpg" alt="《史记》原文全解读！二十四史之首，竟然如此好看？【你的第一本史记视频书 | HISTORY】" class="media-thumbnail">
+                        <div class="media-content">
+                            <h4 class="media-title">《史记》原文全解读！二十四史之首，竟然如此好看？【你的第一本史记视频书 | HISTORY】</h4>
+                            <p class="media-meta">分类：历史普及 | 标签：二十四史之首，史记视频书</p>
+                            <a href="https://www.bilibili.com/video/BV1cM41197ui/?spm_id_from=333.337.search-card.all.click" class="btn" target="_blank">观看视频</a>
+                            <p class="media-description">人只能活一次，但一本历史，却能给我们带来一千种人生！用视频的全新打开方式，带你走进二十四史之首《史记》！跌宕的命运、挣扎的人性、伟大的灵魂、鲜活的市井生活……让很多人望而却步的《史记》，其实超乎想象的好看！</p>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <img src="images/yangshi.jpg" alt="【央视纪录片】《典籍里的中国 第一季》全11期 4K高码【2021】" class="media-thumbnail">
+                        <div class="media-content">
+                            <h4 class="media-title">【央视纪录片】《典籍里的中国 第一季》全11期 4K高码【2021】</h4>
+                            <p class="media-meta">分类：艺术鉴赏 | 集数：全11期 | 清晰度：4K高码 | 年份：2021</p>
+                            <a href="https://www.bilibili.com/video/BV11BmdBDEow/?spm_id_from=333.337.search-card.all.click" class="btn" target="_blank">观看视频</a>
+                            <p class="media-description">央视纪录片《典籍里的中国 第一季》，全11期4K高码版本，涵盖《尚书》《天工开物》《史记》《本草纲目》《论语》《孙子兵法》《楚辞》《徐霞客游记》《道德经》等经典典籍，通过创新的舞台形式，展现中华典籍的魅力。</p>
+                        </div>
+                    </article>
+                </div>
+                
+                <!-- 音频资源 -->
+                <h3 class="media-category">音频资源</h3>
+                <div class="media-grid">
+                    <article class="media-item">
+                        <div class="media-content">
+                            <h4 class="media-title">《论语》有声书</h4>
+                            <p class="media-meta">时长：3:15:40 | 朗读者：专业播音员 | 分类：有声读物</p>
+                            <audio class="audio-player" controls>
+                                <source src="#" type="audio/mpeg">
+                                您的浏览器不支持HTML5音频播放。
+                            </audio>
+                            <p class="media-description">完整的《论语》有声书，由专业播音员朗读，配有背景音乐，适合在通勤、休息时收听。</p>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <div class="media-content">
+                            <h4 class="media-title">古典诗词配乐朗诵</h4>
+                            <p class="media-meta">时长：1:45:20 | 朗读者：著名朗诵家 | 分类：配乐朗诵</p>
+                            <audio class="audio-player" controls>
+                                <source src="#" type="audio/mpeg">
+                                您的浏览器不支持HTML5音频播放。
+                            </audio>
+                            <p class="media-description">精选唐宋经典诗词，配以古典音乐，由著名朗诵家朗诵，营造出优雅的古典氛围。</p>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <div class="media-content">
+                            <h4 class="media-title">《道德经》解读音频课</h4>
+                            <p class="media-meta">时长：5:30:15 | 主讲人：陈道长 | 分类：哲学讲座</p>
+                            <audio class="audio-player" controls>
+                                <source src="#" type="audio/mpeg">
+                                您的浏览器不支持HTML5音频播放。
+                            </audio>
+                            <p class="media-description">系统解读《道德经》的哲学思想，包括道的概念、无为而治、自然和谐等核心观念，帮助听众理解道家文化。</p>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <div class="media-content">
+                            <h4 class="media-title">古籍中的音乐赏析</h4>
+                            <p class="media-meta">时长：2:15:30 | 主讲人：王音乐教授 | 分类：音乐鉴赏</p>
+                            <audio class="audio-player" controls>
+                                <source src="#" type="audio/mpeg">
+                                您的浏览器不支持HTML5音频播放。
+                            </audio>
+                            <p class="media-description">探索古籍中记载的古代音乐，赏析古典音乐作品，了解中国传统音乐的发展历程。</p>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <div class="media-content">
+                            <h4 class="media-title">《史记》故事音频版</h4>
+                            <p class="media-meta">时长：4:20:10 | 朗读者：故事大王 | 分类：历史故事</p>
+                            <audio class="audio-player" controls>
+                                <source src="#" type="audio/mpeg">
+                                您的浏览器不支持HTML5音频播放。
+                            </audio>
+                            <p class="media-description">将《史记》中的经典故事改编为适合大众收听的音频节目，用生动的语言讲述历史故事。</p>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <div class="media-content">
+                            <h4 class="media-title">《声律启蒙》朗读与讲解</h4>
+                            <p class="media-meta">时长：1:30:45 | 主讲人：李老师 | 分类：蒙学教育</p>
+                            <audio class="audio-player" controls>
+                                <source src="#" type="audio/mpeg">
+                                您的浏览器不支持HTML5音频播放。
+                            </audio>
+                            <p class="media-description">朗读《声律启蒙》全文，并进行详细讲解，帮助听众理解其中的声韵格律和文化内涵。</p>
+                        </div>
+                    </article>
+                </div>
+                
+                <!-- 图片资源 -->
+                <h3 class="media-category">图片资源</h3>
+                <div class="media-grid">
+                    <article class="media-item">
+                        <div class="media-content">
+                            <h4 class="media-title">古籍善本精选</h4>
+                            <p class="media-meta">数量：12张 | 分类：古籍善本 | 年代：宋元明清</p>
+                            <p class="media-description">精选中国国家图书馆珍藏的古籍善本图片，包括宋版书、元刻本、明抄本等珍贵版本，展示古籍的装帧艺术和版本价值。</p>
+                            <div class="image-gallery">
+                                <img src="images/rare-book-1.jpg" alt="古籍善本1" class="gallery-image">
+                                <img src="images/rare-book-2.jpg" alt="古籍善本2" class="gallery-image">
+                                <img src="images/rare-book-3.jpg" alt="古籍善本3" class="gallery-image">
+                                <img src="images/rare-book-4.jpg" alt="古籍善本4" class="gallery-image">
+                                <img src="images/rare-book-5.jpg" alt="古籍善本5" class="gallery-image">
+                                <img src="images/rare-book-6.jpg" alt="古籍善本6" class="gallery-image">
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <div class="media-content">
+                            <h4 class="media-title">古代书法家手迹</h4>
+                            <p class="media-meta">数量：15张 | 分类：书法作品 | 作者：王羲之、颜真卿、柳公权等</p>
+                            <p class="media-description">展示中国古代著名书法家的手迹，包括王羲之的《兰亭序》、颜真卿的《祭侄文稿》等传世名作，欣赏中国书法艺术的魅力。</p>
+                            <div class="image-gallery">
+                                <img src="images/calligraphy-1.jpg" alt="书法作品1" class="gallery-image">
+                                <img src="images/calligraphy-2.jpg" alt="书法作品2" class="gallery-image">
+                                <img src="images/calligraphy-3.jpg" alt="书法作品3" class="gallery-image">
+                                <img src="images/calligraphy-4.jpg" alt="书法作品4" class="gallery-image">
+                                <img src="images/calligraphy-5.jpg" alt="书法作品5" class="gallery-image">
+                                <img src="images/calligraphy-6.jpg" alt="书法作品6" class="gallery-image">
+                            </div>
+                        </div>
+                    </article>
+                    
+                    <article class="media-item">
+                        <div class="media-content">
+                            <h4 class="media-title">《山海经》插图集</h4>
+                            <p class="media-meta">数量：20张 | 分类：古籍插图 | 来源：明刻本《山海经》</p>
+                            <p class="media-description">精选明刻本《山海经》中的插图，展示其中的神兽、异人、地理景观等，感受古人丰富的想象力和艺术表现力。</p>
+                            <div class="image-gallery">
+                                <img src="images/shanhaijing-illustration-1.jpg" alt="山海经插图1" class="gallery-image">
+                                <img src="images/shanhaijing-illustration-2.jpg" alt="山海经插图2" class="gallery-image">
+                                <img src="images/shanhaijing-illustration-3.jpg" alt="山海经插图3" class="gallery-image">
+                                <img src="images/shanhaijing-illustration-4.jpg" alt="山海经插图4" class="gallery-image">
+                                <img src="images/shanhaijing-illustration-5.jpg" alt="山海经插图5" class="gallery-image">
+                                <img src="images/shanhaijing-illustration-6.jpg" alt="山海经插图6" class="gallery-image">
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚区域 -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>古籍经典</h3>
+                    <p>传承中华文化，品味经典之美</p>
+                </div>
+                <div class="footer-links">
+                    <h4>快速链接</h4>
+                    <ul>
+                        <li><a href="index.html">首页</a></li>
+                        <li><a href="classics.html">古籍书目</a></li>
+                        <li><a href="login.html">登录</a></li>
+                        <li><a href="register.html">注册</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>联系方式</h4>
+                    <p>地址：青岛市黄岛区青岛黄海学院</p>
+                    <p>电话：15762262009</p>
+                    <p>邮箱：2274748376@qq.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 古籍经典. 保留所有权利.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 外部脚本引入 -->
+    <script src="js/main.js"></script>
+    <script>
+        // 图片集点击放大效果
+        document.addEventListener('DOMContentLoaded', function() {
+            const galleryImages = document.querySelectorAll('.gallery-image');
+            
+            galleryImages.forEach(image => {
+                image.addEventListener('click', function() {
+                    // 创建模态框
+                    const modal = document.createElement('div');
+                    modal.style.position = 'fixed';
+                    modal.style.top = '0';
+                    modal.style.left = '0';
+                    modal.style.width = '100%';
+                    modal.style.height = '100%';
+                    modal.style.backgroundColor = 'rgba(0, 0, 0, 0.8)';
+                    modal.style.display = 'flex';
+                    modal.style.justifyContent = 'center';
+                    modal.style.alignItems = 'center';
+                    modal.style.zIndex = '10000';
+                    
+                    // 创建大图
+                    const largeImage = document.createElement('img');
+                    largeImage.src = this.src;
+                    largeImage.style.maxWidth = '90%';
+                    largeImage.style.maxHeight = '90%';
+                    largeImage.style.borderRadius = '10px';
+                    largeImage.style.boxShadow = '0 0 20px rgba(255, 255, 255, 0.3)';
+                    
+                    // 创建关闭按钮
+                    const closeButton = document.createElement('button');
+                    closeButton.textContent = '×';
+                    closeButton.style.position = 'absolute';
+                    closeButton.style.top = '20px';
+                    closeButton.style.right = '30px';
+                    closeButton.style.fontSize = '40px';
+                    closeButton.style.color = 'white';
+                    closeButton.style.backgroundColor = 'transparent';
+                    closeButton.style.border = 'none';
+                    closeButton.style.cursor = 'pointer';
+                    closeButton.style.zIndex = '10001';
+                    
+                    // 添加事件监听
+                    closeButton.addEventListener('click', function() {
+                        document.body.removeChild(modal);
+                    });
+                    
+                    modal.addEventListener('click', function(e) {
+                        if (e.target === modal) {
+                            document.body.removeChild(modal);
+                        }
+                    });
+                    
+                    // 添加到页面
+                    modal.appendChild(largeImage);
+                    modal.appendChild(closeButton);
+                    document.body.appendChild(modal);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
